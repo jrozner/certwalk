@@ -40,7 +40,7 @@ fn parse_issued(value: &str) -> Result<Timestamp> {
     // crt.sh returns UTC timestamps without a timezone suffix.
     for format in ["%Y-%m-%dT%H:%M:%S%.f", "%Y-%m-%d %H:%M:%S%.f"] {
         if let Ok(datetime) = DateTime::strptime(format, value) {
-            return Ok(datetime.to_zoned(TimeZone::UTC)?.timestamp());
+            return Ok(datetime.to_zoned_datetime(TimeZone::UTC)?.timestamp());
         }
     }
     bail!("invalid certificate not_before timestamp: {value:?}");
